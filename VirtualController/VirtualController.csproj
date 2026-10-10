@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="ComboPlaybackPage.xaml" />
+    <None Remove="ControllerPage.xaml" />
     <None Remove="MainPage.xaml" />
     <None Remove="RecordingTimeline.xaml" />
     <None Remove="VirtualControllerDisplay.xaml" />
@@ -64,6 +65,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="ControllerPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="ComboPlaybackPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -101,6 +107,6 @@
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
     <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
     <UseWPF>False</UseWPF>
-    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsPackageType>MSIX</WindowsPackageType>
   </PropertyGroup>
 </Project>

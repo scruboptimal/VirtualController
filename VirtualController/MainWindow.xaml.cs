@@ -4,11 +4,19 @@ namespace VirtualController
 {
     public sealed partial class MainWindow : Window
     {
+        static bool controllerOnly = true;
         public MainWindow()
         {
             InitializeComponent();
 
-            this.Content = new MainPage(this);
+            if (controllerOnly)
+            {
+                this.Content = new ControllerPage();
+            }
+            else
+            {
+                this.Content = new MainPage(this);
+            }
         }
     }
 }
