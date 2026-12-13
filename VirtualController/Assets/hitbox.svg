@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="400"
+   height="300"
+   viewBox="0 0 800 600"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="hitbox.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     inkscape:zoom="5.287391"
+     inkscape:cx="62.12894"
+     inkscape:cy="31.67914"
+     inkscape:window-width="3840"
+     inkscape:window-height="2054"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layerButtons" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layerBackground">
+    <rect
+       style="fill:#312836;stroke-width:0.933058"
+       id="background"
+       width="355"
+       height="187"
+       x="0"
+       y="0" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layerButtons"
+     inkscape:label="Buttons"
+     transform="translate(-8,-4)">
+    <circle
+       style="fill:#317f96;fill-opacity:1;stroke-width:0.933851"
+       id="buttonLeft"
+       cx="34.228561"
+       cy="66.886436"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonDown"
+       cx="82.82914"
+       cy="61.145348"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonRight"
+       cx="131.75555"
+       cy="76.989807"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonUp"
+       cx="155.85417"
+       cy="158.02382"
+       r="24" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonX"
+       cx="185.63681"
+       cy="50.954014"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonA"
+       cx="181.06125"
+       cy="98.527313"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonB"
+       cx="232.83415"
+       cy="84.682793"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonRT"
+       cx="284.02161"
+       cy="80.990387"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonLT"
+       cx="331.89862"
+       cy="91.528419"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonLS"
+       cx="213.94109"
+       cy="146.82719"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonRS"
+       cx="263.29062"
+       cy="129.39059"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonY"
+       cx="234.1572"
+       cy="35.967228"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonRB"
+       cx="284.02161"
+       cy="32.390606"
+       r="20" />
+    <circle
+       style="fill:#317f96;fill-opacity:1"
+       id="buttonLB"
+       cx="331.89862"
+       cy="41.797451"
+       r="20" />
+  </g>
+</svg>

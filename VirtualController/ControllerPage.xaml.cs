@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
+using System.IO;
 
 namespace VirtualController
 {
@@ -9,7 +10,9 @@ namespace VirtualController
         {
             InitializeComponent();
             this.DataContext = this.ViewModel;
-            this.ViewModel.OpenController(@"C:\Users\cmfra\OneDrive\Desktop\bldDesktop\hitbox.svg");
+
+            string assetPath = Path.Combine(Windows.ApplicationModel.Package.Current.InstalledPath, "Assets");
+            this.ViewModel.OpenController(Path.Combine(assetPath, @"hitbox.svg"));
         }
 
         public MainPageViewModel ViewModel { get; } = new MainPageViewModel();

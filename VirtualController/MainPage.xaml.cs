@@ -21,7 +21,8 @@ namespace VirtualController
             this.owningWindow = owningWindow;
             this.DataContext = this.ViewModel;
 
-            this.ViewModel.OpenController(@"C:\Users\cmfra\OneDrive\Desktop\bldDesktop\hitbox.svg");
+            string assetPath = Path.Combine(Windows.ApplicationModel.Package.Current.InstalledPath, "Assets");
+            this.ViewModel.OpenController(Path.Combine(assetPath, @"hitbox.svg"));
         }
 
         public MainPageViewModel ViewModel { get; } = new MainPageViewModel();
