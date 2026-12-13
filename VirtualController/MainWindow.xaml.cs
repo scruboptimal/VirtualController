@@ -7,7 +7,7 @@ namespace VirtualController
 {
     public sealed partial class MainWindow : Window
     {
-        static bool controllerOnly = true;
+        static bool controllerOnly = false;
         public MainWindow()
         {
             InitializeComponent();

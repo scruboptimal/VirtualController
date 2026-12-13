@@ -54,6 +54,11 @@
                 Click="ToggleRecording_Click"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center" />
+        <Button Content="Playback"
+                Margin="8"
+                Click="PlaybackRecording_Click"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center" />
         <Button Content="Practice"
                 Margin="8"
                 Click="PracticeRecording_Click"

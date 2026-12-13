@@ -6,8 +6,6 @@ namespace VirtualControllerShared
 {
     public class Recording
     {
-        public record class RecordingFrame(int FrameIdx, GamepadButton State);
-
         private int firstFrameIndex = 0;
 
         [JsonIgnore]
@@ -16,11 +14,11 @@ namespace VirtualControllerShared
             get
             {
                 return this.Frames.Count > 0 ?
-                    this.Frames[this.Frames.Count - 1].FrameIdx + 1 : 0;
+                    this.Frames[this.Frames.Count - 1].FrameIndex + 1 : 0;
             }
         }
 
-        public List<RecordingFrame> Frames { get; set; } = new List<RecordingFrame>();
+        public List<_GamepadState> Frames { get; set; } = new List<_GamepadState>();
 
         public void AddState(_GamepadState state)
         {
@@ -30,7 +28,11 @@ namespace VirtualControllerShared
             }
 
             // Offset all frames by the index of the first frame
-            this.Frames.Add(new RecordingFrame(state.FrameIndex - firstFrameIndex, state.State));
+            this.Frames.Add(new _GamepadState()
+            {
+                FrameIndex = state.FrameIndex - firstFrameIndex,
+                State = state.State
+            });
         }
     }
 }

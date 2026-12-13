@@ -29,11 +29,6 @@ namespace VirtualController
 
         public void ToggleRecording()
         {
-            if (this.gamepadListener == null)
-            {
-                return;
-            }
-
             if (this.recordingManager == null)
             {
                 this.recordingManager = RecordingManager.Start(this.gamepadListener);
@@ -45,6 +40,16 @@ namespace VirtualController
             }
 
             this.IsRecording = !this.IsRecording;
+        }
+
+        public void TogglePlayback()
+        {
+            if (this.DisplayRecording == null)
+            {
+                return;
+            }
+
+            this.gamepadListener.StartPlayback(this.DisplayRecording.Frames.ToArray());
         }
 
         public ComboPlaybackPageViewModel CreatePlaybackVM()

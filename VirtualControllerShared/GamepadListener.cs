@@ -22,10 +22,15 @@ namespace VirtualControllerShared
         {
             m_listener.StartListening(this, m_index);
         }
-
-        public void StopListening()
+        
+        public void StartPlayback(_GamepadState[] recording)
         {
-            m_listener.StopListening();
+            m_listener.StartPlayback(recording.Length, ref recording[0], this);
+        }
+
+        public void Stop()
+        {
+            m_listener.Stop();
         }
 
         public void HandleGamepadState(_GamepadState state)

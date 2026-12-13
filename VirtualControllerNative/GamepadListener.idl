@@ -38,14 +38,13 @@ interface IGamepadEventHandler : IUnknown
 interface IGamepadListener : IUnknown
 {
     HRESULT StartListening(IGamepadEventHandler* handler, int controllerIndex);
-    HRESULT StopListening();
+    HRESULT StartPlayback([in] int numStates, [in, size_is(numStates)] GamepadState stateData[], IGamepadEventHandler* handler);
+    HRESULT Stop();
 };
 
 [uuid(D0808E61-83CF-4A13-8007-995BCB7C0E82)]
 interface IGamepadPlayback : IUnknown
 {
-    HRESULT Start([in] int numStates, [in, size_is(numStates)] GamepadState stateData[]);
-    HRESULT Stop();
 };
 
 [uuid(0793D47D-06A5-41A1-B603-1F6189C53DCD)]

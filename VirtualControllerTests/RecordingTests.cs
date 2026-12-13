@@ -15,8 +15,8 @@ namespace VirtualControllerTests
             recording.AddState(new _GamepadState { FrameIndex = 5, State = GamepadButton.DPadDown });
             recording.AddState(new _GamepadState { FrameIndex = 10, State = GamepadButton.None });
             Assert.AreEqual(2, recording.Frames.Count);
-            Assert.AreEqual(0, recording.Frames[0].FrameIdx);
-            Assert.AreEqual(5, recording.Frames[1].FrameIdx);
+            Assert.AreEqual(0, recording.Frames[0].FrameIndex);
+            Assert.AreEqual(5, recording.Frames[1].FrameIndex);
         }
 
         [TestMethod]

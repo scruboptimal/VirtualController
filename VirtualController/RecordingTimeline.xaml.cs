@@ -75,15 +75,15 @@ namespace VirtualController
             for (int i = 0; i < this.Recording.Frames.Count; i++)
             {
                 var frame = this.Recording.Frames[i];
-                var nextFrame = i + 1 < this.Recording.Frames.Count ? this.Recording.Frames[i + 1] : null;
+                _GamepadState? nextFrame = i + 1 < this.Recording.Frames.Count ? this.Recording.Frames[i + 1] : null;
                 if (frame.State == GamepadButton.None)
                 {
                     // Nothing to do
                     continue;
                 }
 
-                float curFrameX = (frame.FrameIdx * frameWidth) + labelWidth;
-                float nextFrameX = (nextFrame != null ? nextFrame.FrameIdx * frameWidth : imageInfo.Width) + labelWidth;
+                float curFrameX = (frame.FrameIndex * frameWidth) + labelWidth;
+                float nextFrameX = (nextFrame != null ? nextFrame.Value.FrameIndex * frameWidth : imageInfo.Width) + labelWidth;
 
                 for (int buttonIdx = 0; buttonIdx < GamepadButtons.Buttons.Count; buttonIdx++)
                 {

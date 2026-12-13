@@ -89,6 +89,11 @@ namespace VirtualController
             this.ViewModel.ToggleRecording();
         }
 
+        private void PlaybackRecording_Click(object sender, RoutedEventArgs e)
+        {
+            this.ViewModel.TogglePlayback();
+        }
+
         private void PracticeRecording_Click(object sender, RoutedEventArgs e)
         {
             Window window = new Window()
