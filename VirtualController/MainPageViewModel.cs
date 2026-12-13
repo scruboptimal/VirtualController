@@ -7,6 +7,7 @@ namespace VirtualController
     public partial class MainPageViewModel : ObservableObject
     {
         [ObservableProperty] public partial bool IsRecording { get; set; }
+        [ObservableProperty] public partial bool IsPlayingBack { get; set; }
         [ObservableProperty] public partial Recording? DisplayRecording { get; set; }
         [ObservableProperty] public partial VirtualControllerDisplay? Controller { get; set; }
         [ObservableProperty] public partial bool OpenInNewWindow { get; set; }
@@ -49,7 +50,16 @@ namespace VirtualController
                 return;
             }
 
-            this.gamepadListener.StartPlayback(this.DisplayRecording.Frames.ToArray());
+            if (!this.IsPlayingBack)
+            {
+                this.gamepadListener.StartPlayback(this.DisplayRecording.Frames.ToArray());
+            }
+            else
+            {
+                this.gamepadListener.Stop();
+            }
+
+            this.IsPlayingBack = !this.IsPlayingBack;
         }
 
         public ComboPlaybackPageViewModel CreatePlaybackVM()
