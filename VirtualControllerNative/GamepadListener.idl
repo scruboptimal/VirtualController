@@ -22,10 +22,16 @@ enum GamepadButton
     RightThumb = 0x8000,
 };
 
+typedef struct _GamepadState
+{
+    enum GamepadButton State;
+    int FrameIndex;
+} GamepadState;
+
 [uuid(F8A6D3A0-979C-46E9-A608-B4971AF94C9E)]
 interface IGamepadEventHandler : IUnknown
 {
-    HRESULT HandleGamepadState(enum GamepadButton state, int frameIndex);
+    HRESULT HandleGamepadState(GamepadState state);
 };
 
 [uuid(0AA0F808-F2CC-4DAE-95B1-397927C0A246)]
@@ -35,11 +41,21 @@ interface IGamepadListener : IUnknown
     HRESULT StopListening();
 };
 
+[uuid(D0808E61-83CF-4A13-8007-995BCB7C0E82)]
+interface IGamepadPlayback : IUnknown
+{
+    HRESULT Start([in] int numStates, [in, size_is(numStates)] GamepadState stateData[]);
+    HRESULT Stop();
+};
+
 [uuid(0793D47D-06A5-41A1-B603-1F6189C53DCD)]
 library GamepadNative
 {
     enum GamepadButton;
 
+    struct GamepadState;
+
     interface IGamepadEventHandler;
     interface IGamepadListener;
+    interface IGamepadPlayback;
 };

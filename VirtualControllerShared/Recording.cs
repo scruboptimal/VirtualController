@@ -22,15 +22,15 @@ namespace VirtualControllerShared
 
         public List<RecordingFrame> Frames { get; set; } = new List<RecordingFrame>();
 
-        public void AddState(int frameIdx, GamepadButton state)
+        public void AddState(_GamepadState state)
         {
             if (this.Frames.Count == 0)
             {
-                firstFrameIndex = frameIdx;
+                firstFrameIndex = state.FrameIndex;
             }
 
             // Offset all frames by the index of the first frame
-            this.Frames.Add(new RecordingFrame(frameIdx - firstFrameIndex, state));
+            this.Frames.Add(new RecordingFrame(state.FrameIndex - firstFrameIndex, state.State));
         }
     }
 }

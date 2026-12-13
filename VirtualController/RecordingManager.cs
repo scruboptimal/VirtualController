@@ -29,9 +29,9 @@ namespace VirtualController
             return this.recording;
         }
 
-        private void OnGamepadEvent(VirtualControllerNative.Interop.GamepadButton state, int frameIndex)
+        private void OnGamepadEvent(VirtualControllerNative.Interop._GamepadState state)
         {
-            this.recording.AddState(frameIndex, state);
+            this.recording.AddState(state);
         }
     }
 }

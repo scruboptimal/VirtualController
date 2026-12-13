@@ -55,7 +55,7 @@ namespace VirtualController
             this.Content = this.Canvas;
         }
 
-        void OnGamepadEvent(GamepadButton state, int frameIndex)
+        void OnGamepadEvent(_GamepadState state)
         {
             foreach (var button in GamepadButtons.Buttons)
             {
@@ -66,7 +66,7 @@ namespace VirtualController
 
                 this.dispatcher.TryEnqueue(() =>
                 {
-                    controllerButton.Fill = state.HasFlag(button) ? pressedBrush : controllerButton.Stroke;
+                    controllerButton.Fill = state.State.HasFlag(button) ? pressedBrush : controllerButton.Stroke;
                 });
             }
         }

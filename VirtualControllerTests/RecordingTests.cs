@@ -12,8 +12,8 @@ namespace VirtualControllerTests
         public void OffsetsFromFirstFrame()
         {
             var recording = new Recording();
-            recording.AddState(5, GamepadButton.DPadDown);
-            recording.AddState(10, GamepadButton.None);
+            recording.AddState(new _GamepadState { FrameIndex = 5, State = GamepadButton.DPadDown });
+            recording.AddState(new _GamepadState { FrameIndex = 10, State = GamepadButton.None });
             Assert.AreEqual(2, recording.Frames.Count);
             Assert.AreEqual(0, recording.Frames[0].FrameIdx);
             Assert.AreEqual(5, recording.Frames[1].FrameIdx);
@@ -25,10 +25,10 @@ namespace VirtualControllerTests
             var recording = new Recording();
             Assert.AreEqual(0, recording.FrameCount);
 
-            recording.AddState(5, GamepadButton.DPadDown);
+            recording.AddState(new _GamepadState { FrameIndex = 5, State = GamepadButton.DPadDown });
             Assert.AreEqual(1, recording.FrameCount); // One frame at idx 0
 
-            recording.AddState(10, GamepadButton.DPadDown);
+            recording.AddState(new _GamepadState { FrameIndex = 10, State = GamepadButton.DPadDown });
             Assert.AreEqual(6, recording.FrameCount); // Frames 0-5 inc.
         }
 
@@ -36,7 +36,7 @@ namespace VirtualControllerTests
         public void Serialization()
         {
             var r1 = new Recording();
-            r1.AddState(5, GamepadButton.DPadDown);
+            r1.AddState(new _GamepadState { FrameIndex = 5, State = GamepadButton.DPadDown });
 
             string json = JsonSerializer.Serialize(r1);
             Assert.AreEqual(@"{""Frames"":[{""FrameIdx"":0,""State"":32}]}", json);

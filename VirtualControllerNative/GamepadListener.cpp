@@ -69,7 +69,8 @@ namespace VirtualControllerNative
 
                         if (anyChange)
                         {
-                            (void)handler->HandleGamepadState(result, m_frameIndex);
+                            const GamepadState state = { result, m_frameIndex };
+                            (void)handler->HandleGamepadState(state);
                         }
                         prevState = state;
                     }

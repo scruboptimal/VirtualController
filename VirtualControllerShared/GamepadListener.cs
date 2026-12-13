@@ -3,7 +3,7 @@ using VirtualControllerNative.Interop;
 
 namespace VirtualControllerShared
 {
-    public delegate void GamepadEventHandler(GamepadButton state, int frameIndex);
+    public delegate void GamepadEventHandler(_GamepadState state);
 
     public class GamepadListener : IGamepadEventHandler
     {
@@ -28,9 +28,9 @@ namespace VirtualControllerShared
             m_listener.StopListening();
         }
 
-        public void HandleGamepadState(GamepadButton state, int frameIndex)
+        public void HandleGamepadState(_GamepadState state)
         {
-            OnGamepadEvent?.Invoke(state, frameIndex);
+            OnGamepadEvent?.Invoke(state);
         }
 
         static class NativeMethods
